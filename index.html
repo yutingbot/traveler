@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TRAVELER 旅行手帳</title>
+<meta name="theme-color" content="#edf4fc">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="TRAVELER">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&family=Nunito:wght@700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="mode-banner" id="modeBanner" hidden></div>
+
+<header class="wrap top">
+  <div>
+    <h1>
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="2" y="2" width="36" height="36" rx="11" fill="#dfeafa"/>
+        <rect x="9" y="14" width="22" height="17" rx="4" fill="#4a7fc8"/>
+        <path d="M15 14v-3a2 2 0 012-2h6a2 2 0 012 2v3" fill="none" stroke="#4a7fc8" stroke-width="2.4"/>
+        <rect x="9" y="20" width="22" height="2.6" fill="#ffc6d9"/>
+        <circle cx="31" cy="10" r="3" fill="#f2558f"/>
+      </svg>TRAVELER
+    </h1>
+    <p>一個人的旅行，或一群人的回憶。</p>
+  </div>
+  <div class="topr">
+    <div class="r adm">
+      <a class="btn s" href="#members" style="--c:#f2558f">旅伴連結</a>
+      <button class="btn s" id="logout">登出</button>
+    </div>
+    <div id="status">載入中…</div>
+  </div>
+</header>
+
+<main class="wrap" id="vGate" hidden>
+  <section class="card gate">
+    <h2 id="gTitle">歡迎來到 TRAVELER</h2>
+    <p id="gText">請用旅伴傳給你的專屬連結打開，就能看到你的行程。</p>
+    <div class="gate-actions" id="gateActions">
+      <button class="btn pri" id="login">管理員 Google 登入</button>
+      <details class="email-login" id="emailLoginBox">
+        <summary>或使用管理員 Email／密碼登入</summary>
+        <form id="emailLoginForm" class="email-form">
+          <input type="email" id="loginEmail" placeholder="管理員 Email" autocomplete="username" required>
+          <input type="password" id="loginPass" placeholder="密碼" autocomplete="current-password" required>
+          <button class="btn" type="submit">Email 登入</button>
+        </form>
+      </details>
+    </div>
+  </section>
+</main>
+
+<main class="wrap" id="vHome" hidden>
+  <section class="card hero">
+    <h2>下一站，去哪裡？</h2>
+    <p>一個網站管理多趟旅行；旅伴點專屬連結就能看行程、一起共用記帳與自動分帳。</p>
+    <div class="chips">
+      <span class="chip" style="color:#4f8df5">多趟旅行</span>
+      <span class="chip" style="color:#f2558f">旅伴專屬連結</span>
+      <span class="chip" style="color:#22b886">共用記帳分攤</span>
+    </div>
+    <svg class="art" viewBox="0 0 300 160" aria-hidden="true">
+      <path d="M20 120 Q90 40 170 80 T290 40" fill="none" stroke="#f2558f" stroke-width="3" stroke-dasharray="6 8"/>
+      <g transform="translate(232 36) rotate(-18)">
+        <path d="M0 10 L44 0 L52 4 L48 9 L6 16 Z" fill="#4a7fc8"/>
+        <path d="M22 6 L30 -10 L36 -9 L32 7 Z M10 12 L4 22 L9 22 L18 13Z" fill="#4a7fc8"/>
+      </g>
+      <g fill="#fff" opacity=".95"><ellipse cx="70" cy="40" rx="30" ry="12"/><ellipse cx="90" cy="34" rx="18" ry="12"/></g>
+      <ellipse cx="180" cy="130" rx="34" ry="12" fill="#ffd3e2"/>
+      <g transform="translate(40 128)"><circle r="9" fill="#22b886"/><circle r="3.5" fill="#fff"/></g>
+      <circle cx="110" cy="70" r="6" fill="#8a6cf0"/>
+      <path d="M250 120l4 9 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z" fill="#c77dff"/>
+      <circle cx="140" cy="36" r="16" fill="#ffc6d9"/>
+    </svg>
+  </section>
+  <div class="hi" id="hello" hidden></div>
+  <div class="listh">
+    <h2>我的旅行</h2>
+    <button class="btn pri adm" id="addTrip">＋ 建立旅行</button>
+    <button class="btn adm" id="seedBtn" style="--c:#22b886">預載四趟行程</button>
+    <button class="btn adm" id="expBtn">匯出行程 JSON</button>
+    <button class="btn adm" id="impBtn">匯入行程 JSON</button>
+  </div>
+  <div class="trips" id="tripList"></div>
+</main>
+
+<main class="wrap" id="vMembers" hidden>
+  <div class="tbar">
+    <a class="btn s" href="#trips">← 我的旅行</a>
+    <a class="btn s" id="backToTripBtn" hidden>← 回到該趟旅行</a>
+  </div>
+  <div class="sh">
+    <h2>旅伴與專屬連結</h2>
+    <button class="btn pri" id="addMember">＋ 新增旅伴</button>
+  </div>
+  <p class="mute small" style="margin-top:-8px">
+    每位旅伴都有「單趟專屬連結」（含該趟 <code>trip</code> 與高強度隨機 <code>token</code>）。打開後<strong>只看得到自己那趟旅行</strong>，行程為唯讀，共用記帳本可一起新增／編輯並自動標記記錄人。連結等同鑰匙，請私訊本人；若要收回權限可隨時停用或刪除。
+  </p>
+  <div class="filters" id="memberTripFilter"></div>
+  <div class="grid" id="memberList"></div>
+</main>
+
+<main class="wrap" id="vTrip" hidden>
+  <div class="tbar">
+    <a class="btn s adm" id="backHome" href="#trips">← 我的旅行</a>
+    <div class="r adm">
+      <button class="btn s" id="editTrip" style="--c:#c77dff">修改旅行</button>
+      <button class="btn s" id="tripMembersBtn" style="--c:#f2558f">旅伴連結</button>
+      <button class="btn s" id="expTripBtn" style="--c:#4f8df5">匯出此趟 JSON</button>
+      <button class="btn s warn" id="delTrip">刪除</button>
+    </div>
+  </div>
+  <div class="th">
+    <h1 id="tTitle"></h1>
+    <div class="sub" id="tSub"></div>
+  </div>
+  <div class="ro-banner" id="roBanner" hidden></div>
+  <details class="card info" id="tInfo"></details>
+  <nav class="tiles" id="tiles" aria-label="分頁"></nav>
+
+  <section class="pan" id="p-plan">
+    <details class="card prep" id="prepBox">
+      <summary><span class="pt">📌 行前重點備註</span><span class="mute small" id="prepHint"></span></summary>
+      <div class="pbody">
+        <div class="prep-text" id="prepText"></div>
+        <div class="adm prep-ops"><button class="btn s" id="editPrepNotes" style="--c:#c77dff">編輯行前重點備註</button></div>
+      </div>
+    </details>
+    <div class="days" id="dayBar"></div>
+    <div class="sh">
+      <h2 id="dayH"></h2>
+      <span class="adm" style="display:inline-flex;gap:8px;flex-wrap:wrap">
+        <button class="btn" id="sortBtn">調整順序</button>
+        <button class="btn pri adm" id="addPlan">＋ 新增行程</button>
+      </span>
+    </div>
+    <ol class="tl" id="planList"></ol>
+  </section>
+
+  <section class="pan" id="p-money">
+    <div class="sh"><h2>共用記帳與分帳</h2><button class="btn pri mem" id="addExp">＋ 記一筆</button></div>
+    <div class="card you" id="youBox"></div>
+    <div class="stats" id="moneyStats"></div>
+    <div class="grid">
+      <div class="card pad"><h3 class="ct">花費明細（同趟旅伴共用）</h3><ul class="ex" id="expList"></ul></div>
+      <div class="card pad"><h3 class="ct">分類統計</h3><div id="catBars"></div></div>
+    </div>
+    <div id="bSplit">
+      <div class="sub2"><span>分帳結算</span></div>
+      <div class="grid">
+        <div class="card pad"><h3 class="ct">誰該給誰多少錢</h3><ul class="xfer" id="xferList"></ul></div>
+        <div class="card pad">
+          <h3 class="ct">每人明細（台幣）</h3>
+          <table class="pt">
+            <thead><tr><th>旅伴</th><th>已付</th><th>應分攤</th><th>差額</th></tr></thead>
+            <tbody id="pBody"></tbody>
+          </table>
+        </div>
+      </div>
+      <p class="mute small">僅「已付款／已付定金／已確定」計入總花費與分帳；「待訂／待付／待確認／未確定」列為預估。每筆花費皆自動標記記錄人，並可指定付款人與分攤對象。</p>
+    </div>
+  </section>
+</main>
+
+<dialog id="expDlg">
+  <div class="dlg">
+    <div class="hd"><b id="expDlgTitle">匯出行程 JSON</b><button class="btn s" id="expClose" aria-label="關閉">✕</button></div>
+    <div class="ibox">
+      <p class="small mute" style="margin:0" id="expMsg">讀取中…</p>
+      <textarea id="expText" readonly></textarea>
+    </div>
+    <div class="fb">
+      <button class="btn" id="expDownload">下載 .json 檔</button>
+      <button class="btn pri" id="expCopy">複製全部</button>
+    </div>
+  </div>
+</dialog>
+
+<dialog id="imp">
+  <div class="dlg">
+    <div class="hd"><b>匯入行程 JSON（不覆蓋記帳）</b><button class="btn s" id="impClose" aria-label="關閉">✕</button></div>
+    <div class="ibox">
+      <p class="mute small" style="margin:0">
+        貼上行程 JSON 或選擇檔案。<strong>安全保護：只更新旅行基本資訊、行程與「行前重點備註」，絕對不會覆蓋或刪除現有的共用記帳與旅伴連結。</strong>
+      </p>
+      <input type="file" id="impFile" accept=".json,application/json">
+      <textarea id="impText" placeholder="貼上行程 JSON 內容"></textarea>
+      <div id="impMsg" class="small"></div>
+    </div>
+    <div class="fb"><button class="btn pri" id="impGo">開始匯入行程</button></div>
+  </div>
+</dialog>
+
+<div class="offline" id="offline" hidden>離線中・恢復網路後會自動同步</div>
+
+<dialog id="form">
+  <div class="dlg">
+    <div class="hd"><b id="fTitle">編輯</b><button class="btn s" id="fClose" aria-label="關閉">✕</button></div>
+    <form id="fBody"></form>
+    <div class="fb">
+      <span id="fErr"></span>
+      <button class="btn warn" id="fDel" hidden>刪除</button>
+      <button class="btn pri" id="fSave">儲存</button>
+    </div>
+  </div>
+</dialog>
+
+
+
+<script type="module" src="app.js"></script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>

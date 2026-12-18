@@ -1,0 +1,13 @@
+{
+  "name": "TRAVELER 旅行手帳",
+  "short_name": "TRAVELER",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#edf4fc",
+  "theme_color": "#edf4fc",
+  "icons": [
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" },
+    { "src": "apple-touch-icon.png", "sizes": "180x180", "type": "image/png" }
+  ]
+}
